@@ -52,7 +52,7 @@ Nguyên nhân ghi là **giả thuyết**. Frame mượn thì ghi rõ nguồn: ta
 | Bóng che | s03f24, Task 16 | Dải phân cách che tia LiDAR | Có điểm ở phần thân trên, thiếu điểm mặt đường ngay dưới xe | Bật Occluded khi xác nhận bị che; không tự nâng đáy theo cảnh báo |
 | Thưa ở xa | s04f40, Task 16 | Mật độ tia giảm theo khoảng cách | Car #2 ở 41,05 m chỉ có 73 điểm | Giữ kích thước hợp lý, tham chiếu keyframe dày điểm nếu có |
 | Ít điểm bất thường | s03f54, Task 16 | Có thể do che khuất, góc tới hoặc phản xạ yếu; chưa tách được nguyên nhân | Car #2 chỉ có 119 điểm ở 20,43 m | LOW_VISIBILITY; không kết luận vật phản xạ thấp chỉ từ số điểm |
-| Điểm lạ | s03f54, Task 16 | Có thể là điểm của hàng rào, cây hoặc vật bên cạnh | Bus #7 có 1553 điểm sát ngoài mép theo phiếu V5; chưa xác minh chúng thuộc xe hay nền | Kiểm tra từng mặt hộp, không gom mọi điểm lân cận vào một cuboid |
+| Điểm lạ | s03f54, Task 16 | Có thể do phản xạ từ cây cối, hàng rào, công trình ven đường hoặc nhiễu LiDAR. | Xuất hiện các điểm thưa, rời rạc ở phía bên trái vùng mặt đường chính, không tạo thành hình dạng vật thể rõ ràng. Đối chiếu các góc camera chưa đủ căn cứ xác định đây là vật thể độc lập. | Không gán thành vật thể, không tạo cuboid cho các điểm rời rạc và không gom chúng vào cuboid của vật thể lân cận. |
 
 ## 5. Số từ cuboid của tôi (Bước 5)
 Lấy từ `submission/D13-<MÃ SỐ>-bangA.csv`; số điểm lấy từ cột `points_in` của `-tukiem.csv`. Mặt đường khoảng −1,7 m: z đáy lệch hơn 0,3 m là lơ lửng hoặc chìm.
